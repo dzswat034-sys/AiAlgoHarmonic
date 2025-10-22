@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HarmoniX AI - Advanced Harmonic Pattern Detection & Trading Bot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#1E1E2E',
+                        'secondary': '#313244',
+                        'accent-blue': '#89B4FA',
+                        'accent-pink': '#F38BA8',
+                        'success': '#A6E3A1',
+                        'warning': '#F9E2AF',
+                        'error': '#F38BA8',
+                        'muted': '#585B70',
+                        'border': '#45475A',
+                        'text-primary': '#CDD6F4',
+                        'text-muted': '#BAC2DE'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-primary text-text-primary font-inter overflow-x-hidden">
+    
+    <!-- Header -->
+    <header class="bg-secondary border-b border-border p-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="bg-gradient-to-r from-accent-blue to-accent-pink p-2 rounded-lg">
+                    <i class="fas fa-chart-line text-white text-xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold bg-gradient-to-r from-accent-blue to-accent-pink bg-clip-text text-transparent">
+                    HarmoniX AI
+                </h1>
+                <span class="text-sm text-muted bg-secondary px-3 py-1 rounded-full border border-border">
+                    v2.1 Pro
+                </span>
+            </div>
+            
+            <nav class="flex items-center space-x-6">
+                <button class="text-text-primary hover:text-accent-blue transition-colors">
+                    <i class="fas fa-chart-area mr-2"></i>Charts
+                </button>
+                <button class="text-text-primary hover:text-accent-blue transition-colors">
+                    <i class="fas fa-robot mr-2"></i>AI Insights
+                </button>
+                <button class="text-text-primary hover:text-accent-blue transition-colors">
+                    <i class="fas fa-bell mr-2"></i>Signals
+                </button>
+                <button class="text-text-primary hover:text-accent-blue transition-colors">
+                    <i class="fas fa-cog mr-2"></i>Settings
+                </button>
+            </nav>
+            
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-2 bg-secondary px-3 py-2 rounded-lg border border-border">
+                    <div class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                    <span class="text-sm">Live</span>
+                </div>
+                <button class="bg-accent-blue hover:bg-accent-blue/80 text-white px-4 py-2 rounded-lg transition-colors">
+                    <i class="fas fa-user mr-2"></i>Account
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <div class="max-w-7xl mx-auto p-6 grid grid-cols-12 gap-6">
+        
+        <!-- Left Sidebar - Pattern Detection & AI -->
+        <div class="col-span-3 space-y-6">
+            
+            <!-- Market Condition AI -->
+            <!-- @COMPONENT: MarketConditionPanel -->
+            <div class="bg-secondary border border-border rounded-xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold text-lg">AI Market Analysis</h3>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                        <span class="text-xs text-muted">Real-time</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="bg-gradient-to-r from-success/20 to-success/10 border border-success/30 rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium">Overall Sentiment</span>
+                            <span class="text-success font-bold">BULLISH</span>
+                        </div>
+                        <div class="w-full bg-border rounded-full h-2">
+                            <div class="bg-gradient-to-r from-success to-accent-blue h-2 rounded-full" style="width: 72%"></div>
+                        </div>
+                        <div class="text-xs text-muted mt-1">Confidence: 72%</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-success">8.4</div>
+                            <div class="text-xs text-muted">AI Score</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-accent-blue">15</div>
+                            <div class="text-xs text-muted">Active Patterns</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: MarketConditionPanel -->
+            
+            <!-- Active Patterns -->
+            <!-- @COMPONENT: ActivePatternsPanel -->
+            <div class="bg-secondary border border-border rounded-xl p-6">
+                <h3 class="font-semibold text-lg mb-4">Active Harmonic Patterns</h3>
+                
+                <div class="space-y-3">
+                    <!-- Pattern Item -->
+                    <div class="bg-primary border border-border rounded-lg p-4 hover:border-accent-blue/50 transition-colors cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-medium">BTCUSDT - Gartley</span>
+                            <span class="text-xs bg-success/20 text-success px-2 py-1 rounded">BULLISH</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-muted">
+                            <span>D: 42,580</span>
+                            <span>Score: 89%</span>
+                        </div>
+                        <div class="mt-2 text-xs">
+                            <span class="text-accent-blue">Entry: 42,450</span> | 
+                            <span class="text-success">TP1: 43,200</span> | 
+                            <span class="text-error">SL: 41,800</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-primary border border-border rounded-lg p-4 hover:border-accent-pink/50 transition-colors cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-medium">ETHUSDT - Butterfly</span>
+                            <span class="text-xs bg-error/20 text-error px-2 py-1 rounded">BEARISH</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-muted">
+                            <span>D: 2,654</span>
+                            <span>Score: 76%</span>
+                        </div>
+                        <div class="mt-2 text-xs">
+                            <span class="text-accent-pink">Entry: 2,670</span> | 
+                            <span class="text-success">TP1: 2,580</span> | 
+                            <span class="text-error">SL: 2,720</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-primary border border-border rounded-lg p-4 hover:border-warning/50 transition-colors cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-medium">ADAUSDT - Bat</span>
+                            <span class="text-xs bg-warning/20 text-warning px-2 py-1 rounded">FORMING</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-muted">
+                            <span>C: 0.4850</span>
+                            <span>AI Pred: 85%</span>
+                        </div>
+                        <div class="mt-2 text-xs">
+                            <span class="text-muted">Predicted D: 0.4720-0.4680</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="w-full mt-4 text-accent-blue hover:text-accent-blue/80 text-sm font-medium transition-colors">
+                    View All Patterns <i class="fas fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+            <!-- @END_COMPONENT: ActivePatternsPanel -->
+            
+            <!-- Halal/Haram Screening -->
+            <!-- @COMPONENT: HalalScreeningPanel -->
+            <div class="bg-secondary border border-border rounded-xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold text-lg">Halal/Haram Screening</h3>
+                    <i class="fas fa-mosque text-accent-blue"></i>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-success/10 border border-success/30 rounded-lg">
+                        <div>
+                            <span class="font-medium">BTCUSDT</span>
+                            <div class="text-xs text-muted">Bitcoin</div>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-success text-sm font-medium mr-2">HALAL</span>
+                            <i class="fas fa-check-circle text-success"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-3 bg-success/10 border border-success/30 rounded-lg">
+                        <div>
+                            <span class="font-medium">ETHUSDT</span>
+                            <div class="text-xs text-muted">Ethereum</div>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-success text-sm font-medium mr-2">HALAL</span>
+                            <i class="fas fa-check-circle text-success"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-3 bg-error/10 border border-error/30 rounded-lg">
+                        <div>
+                            <span class="font-medium">DOGEUSDT</span>
+                            <div class="text-xs text-muted">Dogecoin</div>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-error text-sm font-medium mr-2">HARAM</span>
+                            <i class="fas fa-times-circle text-error"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 p-3 bg-primary border border-border rounded-lg">
+                    <div class="text-xs text-muted mb-1">AI Analysis Updated:</div>
+                    <div class="text-sm" data-mock="true">2 minutes ago</div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: HalalScreeningPanel -->
+            
+        </div>
+        
+        <!-- Center - Main Chart Area -->
+        <div class="col-span-6">
+            <!-- Chart Container -->
+            <!-- @COMPONENT: TradingChart -->
+            <div class="bg-secondary border border-border rounded-xl p-6 h-[600px]">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-4">
+                        <select class="bg-primary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-accent-blue">
+                            <option>BTCUSDT</option>
+                            <option>ETHUSDT</option>
+                            <option>ADAUSDT</option>
+                        </select>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-1 bg-accent-blue text-white rounded text-sm">1H</button>
+                            <button class="px-3 py-1 bg-primary border border-border rounded text-sm">4H</button>
+                            <button class="px-3 py-1 bg-primary border border-border rounded text-sm">1D</button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold">42,580.50</span>
+                        <span class="text-success text-sm">+2.45%</span>
+                    </div>
+                </div>
+                
+                <!-- Chart Placeholder -->
+                <div class="relative w-full h-full bg-primary rounded-lg border border-border overflow-hidden">
+                    <!-- Simulated chart background -->
+                    <!-- A financial trading chart showing candlesticks and technical analysis patterns -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-primary opacity-90"></div>
+                    
+                    <!-- Chart Grid Lines -->
+                    <div class="absolute inset-0 opacity-20">
+                        <div class="grid grid-cols-8 grid-rows-8 h-full">
+                            <div class="col-span-8 row-span-8 border border-border"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Harmonic Pattern Overlay -->
+                    <div class="absolute inset-4 flex items-center justify-center">
+                        <svg class="w-full h-full" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Gartley Pattern Lines -->
+                            <path d="M50 200 L120 100 L180 160 L240 80 L320 140" 
+                                  stroke="#89B4FA" stroke-width="2" fill="none" opacity="0.8"/>
+                            <path d="M50 200 L180 160 M120 100 L240 80 M180 160 L320 140" 
+                                  stroke="#89B4FA" stroke-width="1" fill="none" opacity="0.6" stroke-dasharray="3,3"/>
+                            
+                            <!-- Pattern Points -->
+                            <circle cx="50" cy="200" r="4" fill="#A6E3A1"/>
+                            <circle cx="120" cy="100" r="4" fill="#F38BA8"/>
+                            <circle cx="180" cy="160" r="4" fill="#F9E2AF"/>
+                            <circle cx="240" cy="80" r="4" fill="#89B4FA"/>
+                            <circle cx="320" cy="140" r="4" fill="#CDD6F4"/>
+                            
+                            <!-- Labels -->
+                            <text x="50" y="220" fill="#A6E3A1" font-size="12" text-anchor="middle">X</text>
+                            <text x="120" y="90" fill="#F38BA8" font-size="12" text-anchor="middle">A</text>
+                            <text x="180" y="180" fill="#F9E2AF" font-size="12" text-anchor="middle">B</text>
+                            <text x="240" y="70" fill="#89B4FA" font-size="12" text-anchor="middle">C</text>
+                            <text x="320" y="160" fill="#CDD6F4" font-size="12" text-anchor="middle">D</text>
+                        </svg>
+                    </div>
+                    
+                    <!-- Pattern Info Overlay -->
+                    <div class="absolute top-4 right-4 bg-secondary/90 border border-border rounded-lg p-3">
+                        <div class="text-sm font-medium mb-2">Active Pattern: Gartley</div>
+                        <div class="text-xs space-y-1 text-muted">
+                            <div>XA: 0.618 ✓</div>
+                            <div>AB: 0.382 ✓</div>
+                            <div>BC: 0.886 ✓</div>
+                            <div>CD: 1.272 ✓</div>
+                        </div>
+                        <div class="mt-2 text-xs">
+                            <span class="text-success">Score: 89%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Prediction Box -->
+                    <div class="absolute bottom-4 left-4 bg-accent-blue/10 border border-accent-blue/30 rounded-lg p-3">
+                        <div class="text-sm font-medium text-accent-blue mb-1">AI Prediction</div>
+                        <div class="text-xs text-muted">
+                            <div>Target Zone: 42,800-43,200</div>
+                            <div>Probability: 85%</div>
+                            <div>Time Frame: 4-8 hours</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: TradingChart -->
+            
+            <!-- AI Pattern Completion Predictions -->
+            <!-- @COMPONENT: PatternPredictionPanel -->
+            <div class="bg-secondary border border-border rounded-xl p-6 mt-6">
+                <h3 class="font-semibold text-lg mb-4">AI Pattern Completion Analysis</h3>
+                
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="bg-primary border border-border rounded-lg p-4 text-center">
+                        <div class="text-success text-xl font-bold mb-1">Best Case</div>
+                        <div class="text-sm text-muted mb-2">D at 42,680</div>
+                        <div class="text-xs">Probability: 25%</div>
+                        <div class="text-xs text-success">+3.2% to Target</div>
+                    </div>
+                    
+                    <div class="bg-accent-blue/10 border border-accent-blue/30 rounded-lg p-4 text-center">
+                        <div class="text-accent-blue text-xl font-bold mb-1">Most Likely</div>
+                        <div class="text-sm text-muted mb-2">D at 42,580</div>
+                        <div class="text-xs">Probability: 60%</div>
+                        <div class="text-xs text-success">+1.8% to Target</div>
+                    </div>
+                    
+                    <div class="bg-primary border border-border rounded-lg p-4 text-center">
+                        <div class="text-warning text-xl font-bold mb-1">Worst Case</div>
+                        <div class="text-sm text-muted mb-2">D at 42,420</div>
+                        <div class="text-xs">Probability: 15%</div>
+                        <div class="text-xs text-error">-0.5% to Target</div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: PatternPredictionPanel -->
+        </div>
+        
+        <!-- Right Sidebar - Signals & Tools -->
+        <div class="col-span-3 space-y-6">
+            
+            <!-- Live Trading Signals -->
+            <!-- @COMPONENT: TradingSignalsPanel -->
+            <div class="bg-secondary border border-border rounded-xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold text-lg">Live Trading Signals</h3>
+                    <button class="text-accent-blue hover:text-accent-blue/80 transition-colors" data-event="click:refreshSignals">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-4 max-h-80 overflow-y-auto">
+                    <!-- Signal Item -->
+                    <div class="bg-success/10 border border-success/30 rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-medium text-success">BUY SIGNAL</span>
+                            <span class="text-xs text-muted" data-mock="true">2m ago</span>
+                        </div>
+                        <div class="text-sm mb-2">BTCUSDT - Gartley Pattern Complete</div>
+                        <div class="text-xs space-y-1 text-muted">
+                            <div><span class="text-accent-blue">Entry:</span> 42,580</div>
+                            <div><span class="text-success">TP1:</span> 43,200 | <span class="text-success">TP2:</span> 43,800</div>
+                            <div><span class="text-error">SL:</span> 41,900</div>
+                        </div>
+                        <button class="w-full mt-2 bg-success text-white text-xs py-2 rounded hover:bg-success/80 transition-colors">
+                            Copy to Telegram
+                        </button>
+                    </div>
+                    
+                    <div class="bg-error/10 border border-error/30 rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-medium text-error">SELL SIGNAL</span>
+                            <span class="text-xs text-muted" data-mock="true">5m ago</span>
+                        </div>
+                        <div class="text-sm mb-2">ETHUSDT - Butterfly Pattern Complete</div>
+                        <div class="text-xs space-y-1 text-muted">
+                            <div><span class="text-accent-pink">Entry:</span> 2,670</div>
+                            <div><span class="text-success">TP1:</span> 2,580 | <span class="text-success">TP2:</span> 2,520</div>
+                            <div><span class="text-error">SL:</span> 2,720</div>
+                        </div>
+                        <button class="w-full mt-2 bg-error text-white text-xs py-2 rounded hover:bg-error/80 transition-colors">
+                            Copy to Telegram
+                        </button>
+                    </div>
+                    
+                    <div class="bg-warning/10 border border-warning/30 rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-medium text-warning">REVERSAL ALERT</span>
+                            <span class="text-xs text-muted" data-mock="true">8m ago</span>
+                        </div>
+                        <div class="text-sm mb-2">ADAUSDT - Potential reversal detected</div>
+                        <div class="text-xs text-muted">Consider closing long positions</div>
+                        <button class="w-full mt-2 bg-warning text-primary text-xs py-2 rounded hover:bg-warning/80 transition-colors">
+                            Send Alert
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: TradingSignalsPanel -->
+            
+            <!-- Active Trades Monitor -->
+            <!-- @COMPONENT: ActiveTradesPanel -->
+            <div class="bg-secondary border border-border rounded-xl p-6">
+                <h3 class="font-semibold text-lg mb-4">Active Trades</h3>
+                
+                <div class="space-y-3">
+                    <div class="bg-primary border border-border rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-medium">BTCUSDT</span>
+                            <span class="text-xs bg-success/20 text-success px-2 py-1 rounded">LONG</span>
+                        </div>
+                        <div class="text-sm text-muted mb-2">Entry: 42,100 | Current: 42,580</div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-success">+$1,440 (+1.14%)</span>
+                            <button class="text-error hover:text-error/80">Close</button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-primary border border-border rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-medium">ETHUSDT</span>
+                            <span class="text-xs bg-error/20 text-error px-2 py-1 rounded">SHORT</span>
+                        </div>
+                        <div class="text-sm text-muted mb-2">Entry: 2,680 | Current: 2,654</div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-success">+$260 (+0.97%)</span>
+                            <button class="text-error hover:text-error/80">Close</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 pt-4 border-t border-border">
+                    <div class="flex items-center justify-between text-sm">
+                        <span>Total P&L:</span>
+                        <span class="text-success font-medium">+$1,700 (+1.08%)</span>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: ActiveTradesPanel -->
+            
+            <!-- Performance Stats -->
+            <!-- @COMPONENT: PerformanceStats -->
+            <div class="bg-secondary border border-border rounded-xl p-6">
+                <h3 class="font-semibold text-lg mb-4">Performance Statistics</h3>
+                
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center">
+                            <div class="text-xl font-bold text-success">84%</div>
+                            <div class="text-xs text-muted">Success Rate</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-xl font-bold text-accent-blue">156</div>
+                            <div class="text-xs text-muted">Total Patterns</div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center">
+                            <div class="text-xl font-bold text-success">+12.4%</div>
+                            <div class="text-xs text-muted">Monthly ROI</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-xl font-bold text-warning">2.8</div>
+                            <div class="text-xs text-muted">Avg R:R Ratio</div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 border-t border-border">
+                        <div class="text-sm font-medium mb-2">Pattern Success Rates:</div>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between">
+                                <span>Gartley</span>
+                                <span class="text-success">87%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Butterfly</span>
+                                <span class="text-success">82%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Bat</span>
+                                <span class="text-success">79%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: PerformanceStats -->
+            
+        </div>
+    </div>
+    
+    <!-- Bottom Status Bar -->
+    <div class="fixed bottom-0 left-0 right-0 bg-secondary border-t border-border p-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-6">
+                <div class="flex items-center space-x-2">
+                    <div class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                    <span class="text-sm">Market Data Live</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-robot text-accent-blue"></i>
+                    <span class="text-sm">AI Engine: Active</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-telegram text-accent-blue"></i>
+                    <span class="text-sm">Telegram: Connected</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4 text-sm text-muted">
+                <span>Last Update: <span data-mock="true">12:34:56</span></span>
+                <span>Patterns Scanned: <span data-mock="true">847</span></span>
+                <span>CPU: 23%</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // TODO: Implement real-time data updates, pattern detection, and signal generation
+            // TODO: Add WebSocket connections for live market data
+            // TODO: Implement AI prediction algorithms
+            // TODO: Add Telegram bot integration
+            // TODO: Implement trade management system
+            
+            // Simple demo functionality for interactive elements
+            let lastUpdate = new Date();
+            
+            // Simulate real-time updates
+            setInterval(() => {
+                const timeElements = document.querySelectorAll('[data-mock="true"]');
+                timeElements.forEach(el => {
+                    if (el.textContent.includes(':')) {
+                        el.textContent = new Date().toLocaleTimeString();
+                    }
+                });
+                
+                // Update pattern counts and scores
+                const randomElements = document.querySelectorAll('[data-bind]');
+                // TODO: Update with real data bindings
+            }, 5000);
+            
+            // Handle button clicks
+            document.addEventListener('click', (e) => {
+                if (e.target.matches('[data-event]')) {
+                    const event = e.target.getAttribute('data-event');
+                    // TODO: Implement actual event handlers
+                    console.log('Event triggered:', event);
+                }
+            });
+            
+            // Simulate pattern detection
+            function detectPatterns() {
+                // TODO: Implement harmonic pattern detection algorithm
+                // TODO: Add AI-powered pattern completion prediction
+                // TODO: Generate trading signals based on patterns
+            }
+            
+            // Initialize application
+            document.addEventListener('DOMContentLoaded', () => {
+                console.log('HarmoniX AI Trading Bot initialized');
+                // TODO: Initialize WebSocket connections
+                // TODO: Load user preferences
+                // TODO: Start pattern detection engine
+            });
+        })();
+    </script>
+</body>
+</html>
